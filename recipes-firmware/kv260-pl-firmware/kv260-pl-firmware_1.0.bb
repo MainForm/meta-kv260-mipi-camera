@@ -32,7 +32,6 @@ KV260_BITSTREAM ?= "${@kv260_find_bitstream(d)}"
 SRC_URI = " \
     file://${KV260_BITSTREAM} \
     file://pl.dtso \
-    file://imx219-user.dtsi \
 "
 
 DT_FILES = "pl.dtso"
@@ -48,14 +47,25 @@ python do_unpack:prepend() {
             os.unlink(path)
 }
 
-# Include IMX219 settings after the generated PL nodes in the build copy only.
+# Additional DTSI files to include after the generated PL nodes.
+KV260_PL_EXTRA_DTSI = "imx219-user.dtsi"
+
+# Fetch the files listed above.
+SRC_URI:append = "${@''.join(' file://' + name for name in (d.getVar('KV260_PL_EXTRA_DTSI') or '').split())}"
+
+# Include them in the build copy of pl.dtso.
 python do_configure:append() {
+    files = (d.getVar('KV260_PL_EXTRA_DTSI') or '').split()
+    if not files:
+        return
 
     path = os.path.join(d.getVar('S'), 'pl.dtso')
-    include = '#include "imx219-user.dtsi"'
     with open(path, 'r') as f:
         content = f.read()
-    if include not in content:
-        with open(path, 'a') as f:
-            f.write('\n' + include + '\n')
+
+    with open(path, 'a') as f:
+        for name in dict.fromkeys(files):
+            include = '#include "%s"' % name
+            if include not in content:
+                f.write('\n' + include + '\n')
 }
