@@ -2,9 +2,9 @@
 /plugin/;
 
 &fpga_full {
-        firmware-name = "system_bd_wrapper.bit.bin";
+        firmware-name = "arducam_imx219_test.bit.bin";
 
-        misc_clk_0: misc_clk_0 {
+        misc_clk_1: misc_clk_1 {
                 #clock-cells = <0x0>;
                 clocks = <&zynqmp_clk 0x47>;
                 clock-mult = <0x7d0>;
@@ -12,21 +12,20 @@
                 clock-div = <0x3e8>;
         };
 
-        misc_clk_1: misc_clk_1 {
+        misc_clk_0: misc_clk_0 {
+                #clock-cells = <0x0>;
+                clocks = <&zynqmp_clk 0x47>;
+                clock-mult = <0x3e8>;
+                compatible = "fixed-factor-clock";
+                clock-div = <0x3e8>;
+        };
+
+        misc_clk_2: misc_clk_2 {
                 #clock-cells = <0x0>;
                 clocks = <&zynqmp_clk 0x47>;
                 clock-mult = <0x474>;
                 compatible = "fixed-factor-clock";
                 clock-div = <0x3e8>;
-        };
-
-        clocking1: clocking1 {
-                clocks = <&zynqmp_clk 0x48>;
-                clock-output-names = "fabric_clk";
-                #clock-cells = <0x0>;
-                assigned-clock-rates = <0x5f5dd19>;
-                assigned-clocks = <&zynqmp_clk 0x48>;
-                compatible = "xlnx,fclk";
         };
 
         clocking0: clocking0 {
@@ -50,186 +49,56 @@
 
 &amba {
 
-        axi_gpio_0: gpio@a0010000 {
-                xlnx,all-inputs = <0x0>;
-                xlnx,name = "axi_gpio_0";
-                xlnx,tri-default = <0xffffffff>;
-                clock-names = "s_axi_aclk";
-                xlnx,gpio2-width = <0x20>;
-                xlnx,dout-default-2 = <0x0>;
-                xlnx,edk-iptype = "PERIPHERAL";
-                xlnx,gpio2-board-interface = "Custom";
-                xlnx,interrupt-present = <0x0>;
-                device_type = "gpio";
-                gpio-controller;
-                xlnx,all-outputs-2 = <0x0>;
-                clocks = <&zynqmp_clk 0x47>;
-                xlnx,all-inputs-2 = <0x0>;
-                reg = <0x0 0xa0010000 0x0 0x10000>;
-                xlnx,tri-default-2 = <0xffffffff>;
-                xlnx,ip-name = "axi_gpio";
-                xlnx,is-dual = <0x0>;
-                xlnx,dout-default = <0x0>;
-                xlnx,gpio-width = <0x1>;
-                #gpio-cells = <0x2>;
-                xlnx,all-outputs = <0x1>;
-                compatible = "xlnx,axi-gpio-2.0", "xlnx,xps-gpio-1.00.a";
-                xlnx,gpio-board-interface = "Custom";
-        };
-
-        axi_iic_0: i2c@a0000000 {
+        axi_iic_0: i2c@80030000 {
                 xlnx,sda-inertial-delay = <0x0>;
-                xlnx,axi-aclk-freq-mhz = <0x5f5dd19>;
+                xlnx,axi-aclk-freq-mhz = <0x5f5dd18>;
                 xlnx,name = "axi_iic_0";
                 xlnx,smbus-pmbus-host = <0x0>;
-                xlnx,iic-freq = <0x186a0>;
+                xlnx,iic-freq = <0x61a80>;
                 xlnx,timing-reg-width = <0x20>;
-                xlnx,iic-board-interface = "Custom";
+                xlnx,iic-board-interface = "som240_1_connector_hda_iic_switch";
                 interrupt-names = "iic2intc_irpt";
                 xlnx,default-value = <0x0>;
                 xlnx,ten-bit-adr = <0x0>;
+                xlnx,use-board-flow;
                 clock-names = "s_axi_aclk";
                 xlnx,sda-level = <0x1>;
                 xlnx,static-timing-reg-width = <0x0>;
                 xlnx,edk-iptype = "PERIPHERAL";
-                xlnx,s-axi-aclk-freq-hz = <0x5f5dd19>;
+                xlnx,s-axi-aclk-freq-hz = <0x5f5dd18>;
                 xlnx,gpo-width = <0x1>;
-                clocks = <&zynqmp_clk 0x47>;
-                reg = <0x0 0xa0000000 0x0 0x10000>;
+                clocks = <&misc_clk_0>;
+                reg = <0x0 0x80030000 0x0 0x10000>;
                 xlnx,disable-setup-violation-check = <0x0>;
                 xlnx,ip-name = "axi_iic";
                 interrupt-parent = <&gic>;
                 xlnx,scl-inertial-delay = <0x0>;
                 compatible = "xlnx,axi-iic-2.1", "xlnx,xps-iic-2.00.a";
-                xlnx,iic-freq-khz = <0x64>;
-                interrupts = <0x0 0x59 0x4>;
+                xlnx,iic-freq-khz = <0x190>;
+                interrupts = <0x0 0x68 0x4>;
         };
 
-        axi_vdma_0: dma@a0020000 {
-                xlnx,enable-mm2s-buf-empty = <0x0>;
-                xlnx,enable-debug-info-8 = <0x0>;
-                xlnx,use-s2mm-fsync = <0x2>;
-                xlnx,enable-debug-info-7 = <0x1>;
-                xlnx,enable-debug-info-6 = <0x1>;
-                xlnx,mm2s-tdata-width = <0x20>;
-                xlnx,enable-debug-info-5 = <0x0>;
-                xlnx,enable-debug-info-4 = <0x0>;
-                xlnx,enable-s2mm-delay-counter = <0x1>;
-                xlnx,enable-debug-info-3 = <0x0>;
-                xlnx,enable-mm2s-param-updt = <0x0>;
-                xlnx,enable-debug-info-2 = <0x0>;
-                xlnx,mm2s-data-width = <0x40>;
-                xlnx,enable-debug-info-1 = <0x0>;
-                xlnx,enable-debug-all = <0x0>;
-                xlnx,enable-debug-info-0 = <0x0>;
-                xlnx,mm2s-genlock-mode = <0x0>;
-                xlnx,enable-vidprmtr-reads = <0x1>;
-                #dma-cells = <0x1>;
-                xlnx,s2mm-tdata-width = <0x10>;
-                xlnx,prmry-is-aclk-async = <0x0>;
-                xlnx,mm2s-genlock-repeat-en = <0x0>;
-                xlnx,enable-vidparam-reads = <0x1>;
-                xlnx,enable-s2mm-param-updt = <0x0>;
-                xlnx,num-fstores = <0x3>;
-                xlnx,s2mm-data-width = <0x80>;
-                xlnx,select-xpm = <0x0>;
-                xlnx,flush-fsync = <0x1>;
-                xlnx,s2mm-genlock-mode = <0x2>;
-                xlnx,include-mm2s = <0x0>;
-                xlnx,mm2s-linebuffer-depth = <0x200>;
-                xlnx,enable-debug-info-15 = <0x1>;
-                clock-names = "m_axi_s2mm_aclk", "s_axi_lite_aclk", "s_axis_s2mm_aclk";
-                xlnx,include-internal-genlock = <0x1>;
-                xlnx,enable-debug-info-14 = <0x1>;
-                xlnx,include-mm2s-sf = <0x0>;
-                xlnx,enable-vert-flip = <0x0>;
-                xlnx,enable-debug-info-13 = <0x0>;
-                xlnx,s2mm-genlock-repeat-en = <0x1>;
-                xlnx,use-fsync = <0x1>;
-                xlnx,enable-debug-info-12 = <0x0>;
-                xlnx,edk-iptype = "PERIPHERAL";
-                xlnx,enable-debug-info-11 = <0x0>;
-                xlnx,addrwidth = <0x20>;
-                xlnx,enable-debug-info-10 = <0x0>;
-                xlnx,s-axis-s2mm-tdata-width = <0x10>;
-                clocks = <&misc_clk_0>,
-                 <&zynqmp_clk 0x47>,
-                 <&misc_clk_0>;
-                xlnx,addr-width = <0x20>;
-                xlnx,include-s2mm = <0x1>;
-                xlnx,s2mm-linebuffer-depth = <0x200>;
-                xlnx,single-interface = <0x0>;
-                xlnx,include-s2mm-sf = <0x1>;
-                xlnx,flush-on-fsync = <0x1>;
-                xlnx,m-axi-mm2s-data-width = <0x40>;
-                interrupts = <0x0 0x5b 0x4>;
-                xlnx,enable-mm2s-frmstr-reg = <0x0>;
-                xlnx,name = "axi_vdma_0";
-                xlnx,include-mm2s-dre = <0x0>;
-                xlnx,mm2s-max-burst-length = <0x8>;
-                xlnx,enable-s2mm-sts-reg = <0x0>;
-                xlnx,m-axi-s2mm-data-width = <0x80>;
-                xlnx,enable-s2mm-frmstr-reg = <0x0>;
-                xlnx,include-s2mm-dre = <0x0>;
-                xlnx,mm2s-sof-enable = <0x1>;
-                xlnx,enable-mm2s-rst-out = <0x0>;
-                xlnx,s2mm-max-burst-length = <0x8>;
-                interrupt-parent = <&gic>;
-                xlnx,enable-tstvec = <0x0>;
-                compatible = "xlnx,axi-vdma-6.3", "xlnx,axi-vdma-1.00.a";
-                xlnx,mm2s-linebuffer-thresh = <0x4>;
-                xlnx,enable-mm2s-fsync-out = <0x0>;
-                xlnx,mm2s-genlock-num-masters = <0x1>;
-                xlnx,s2mm-sof-enable = <0x1>;
-                interrupt-names = "s2mm_introut";
-                xlnx,enable-s2mm-rst-out = <0x0>;
-                xlnx,dynamic-resolution = <0x1>;
-                xlnx,enable-all = <0x0>;
-                xlnx,m-axis-mm2s-tdata-width = <0x20>;
-                xlnx,enable-mm2s-frm-counter = <0x1>;
-                xlnx,s2mm-linebuffer-thresh = <0x4>;
-                xlnx,use-mm2s-fsync = <0x0>;
-                xlnx,enable-s2mm-fsync-out = <0x0>;
-                reg = <0x0 0xa0020000 0x0 0x10000>;
-                xlnx,s2mm-genlock-num-masters = <0x1>;
-                xlnx,ip-name = "axi_vdma";
-                xlnx,enable-s2mm-buf-full = <0x0>;
-                xlnx,dlytmr-resolution = <0x7d>;
-                xlnx,enable-mm2s-delay-counter = <0x1>;
-                xlnx,enable-s2mm-frm-counter = <0x1>;
-                xlnx,enable-debug-info-9 = <0x0>;
-
-                dma_channel_a0020030: dma-channel@a0020030 {
-                        xlnx,genlock-mode;
-                        compatible = "xlnx,axi-vdma-s2mm-channel";
-                        xlnx,device-id = <0x0>;
-                        xlnx,datawidth = <0x10>;
-                        interrupts = <0x0 0x5b 0x4>;
-                };
-        };
-
-        mipi_csi2_rx_subsyst_0: mipi_csi2_rx_subsystem@a0030000 {
+        mipi_csi2_rx_subsyst_0: mipi_csi2_rx_subsystem@80002000 {
                 xlnx,data-lane3-io-position = <0x8>;
                 xlnx,dphy-mode = "SLAVE";
                 xlnx,data-lane1-io-position = <0x1e>;
                 xlnx,csi-controller-reg-if;
                 xlnx,axis-tdata-width = <0x20>;
-                xlnx,csi-en-crc = <0x1>;
+                xlnx,csi-en-crc = <0x0>;
                 xlnx,dpy-line-rate = <0x390>;
-                rxphy-present = <0x0>;
-                xlnx,hs-line-rate = <0x320>;
+                xlnx,hs-line-rate = <0x390>;
                 xlnx,inc-phy;
                 xlnx,data-lane0-io-loc = "E5";
                 xlnx,data-lane2-io-loc-name = "None";
                 xlnx,clk-lane-io-position = <0x1a>;
-                xlnx,csi-pxl-format = <0x18>;
+                xlnx,csi-pxl-format = <0x2b>;
                 xlnx,data-lane0-io-loc-name = "IO_L14P_T2L_N2_GC_66";
                 xlnx,dphy-preset = "CSI2RX_XLNX";
                 xlnx,exdesboard-version = <0x2>;
                 xlnx,exdes-config = "MIPI_Video_Pipe_Camera_to_Display";
                 xlnx,cmn-num-lanes = <0x2>;
                 xlnx,enable-shim-flop = <0x0>;
-                xlnx,highaddr = <0xa0031fff>;
+                xlnx,highaddr = <0x80003fff>;
                 csirx-connected = <&mipi_csi2_rx_subsyst_0_rx>;
                 xlnx,lprx-disable-extport = <0x0>;
                 xlnx,idly-group-name = "mipi_csi2rx_idly_group";
@@ -241,26 +110,26 @@
                 xlnx,data-lane1-io-loc = "G6";
                 clock-names = "dphy_clk_200M", "lite_aclk", "video_aclk";
                 xlnx,int-qor-check = <0x0>;
-                xlnx,cmn-pxl-format = <0x18>;
+                xlnx,cmn-pxl-format = <0x2b>;
                 xlnx,init = <0x186a0>;
                 xlnx,edk-iptype = "PERIPHERAL";
                 xlnx,en-csi-v2 = <0x0>;
-                xlnx,axis-tdest-width = <0x4>;
                 xlnx,phy-mode = "DPHY";
-                xlnx,stretch-line-rate = <0x1194>;
+                xlnx,axis-tdest-width = <0x4>;
+                xlnx,stretch-line-rate = <0x5dc>;
                 xlnx,data-lane3-byte = "All_Byte";
                 xlnx,cmn-fifo-rd-en-cntrl;
                 xlnx,mipi-slv-int = <0x0>;
                 xlnx,data-lane2-io-loc = "None";
-                clocks = <&misc_clk_0>,
-                 <&zynqmp_clk 0x47>,
-                 <&misc_clk_0>;
+                clocks = <&misc_clk_1>,
+                 <&misc_clk_0>,
+                 <&misc_clk_1>;
                 xlnx,io-type = <0x0>;
                 xlnx,hs-settle-ns = <0x91>;
                 xlnx,clock-mask = <0x25>;
                 xlnx,data-lane3-io-loc = "None";
                 xlnx,dphyrx-board-interface = "som240_1_connector_mipi_csi_raspi";
-                interrupts = <0x0 0x5a 0x4>;
+                interrupts = <0x0 0x69 0x4>;
                 xlnx,csi-emb-non-img = <0x0>;
                 xlnx,name = "mipi_csi2_rx_subsyst_0";
                 xlnx,en-vcx = <0x0>;
@@ -275,7 +144,6 @@
                 xlnx,ext-mmcm = <0x0>;
                 xlnx,data-lane3-io-loc-name = "None";
                 xlnx,hs-timeout = <0x10005>;
-                dphy-connected = <&mipi_csi2_rx_subsyst_0_phy>;
                 xlnx,data-lane1-io-loc-name = "IO_L15P_T2L_N4_AD11P_66";
                 interrupt-parent = <&gic>;
                 xlnx,vfb;
@@ -283,7 +151,6 @@
                 xlnx,csi2rx-dbg = <0x0>;
                 xlnx,cmn-proj-family = <0x1>;
                 xlnx,cmn-num-pixels = <0x1>;
-                dphy-present = <0x1>;
                 xlnx,idly-tap = <0x1>;
                 compatible = "xlnx,mipi-csi2-rx-subsystem-6.0", "xlnx,mipi-csi2-rx-subsystem-5.0";
                 xlnx,axis-tuser-width = <0x60>;
@@ -295,14 +162,14 @@
                 xlnx,clk-lane-io-loc-name = "IO_L13P_T2L_N0_GC_QBC_66";
                 xlnx,supportlevel = <0x1>;
                 xlnx,exdes-fmc = "LI-IMX274MIPI-FMC , V1.0 , Single , Sensor";
-                xlnx,csi-buf-depth = <0x800>;
+                xlnx,csi-buf-depth = <0x1000>;
                 xlnx,ppc = <0x1>;
                 xlnx,vfb-tu-width = <0x1>;
-                reg = <0x0 0xa0030000 0x0 0x2000>;
+                reg = <0x0 0x80002000 0x0 0x2000>;
                 xlnx,ip-name = "mipi_csi2_rx_subsystem";
                 xlnx,dphy-lanes = <0x2>;
                 xlnx,cmn-vc = <0x4>;
-                xlnx,dpy-en-reg-if = <0x1>;
+                xlnx,dpy-en-reg-if = <0x0>;
                 xlnx,data-lane2-byte = "All_Byte";
 
                 mipi_csi_portsmipi_csi2_rx_subsyst_0: ports {
@@ -314,6 +181,10 @@
                                 xlnx,video-format = <0xc>;
                                 reg = <0x1>;
                                 xlnx,video-width = <0x8>;
+
+                                mipi_csi2_rx_subsyst_0axis_subset_converter_10_8: endpoint {
+                                        remote-endpoint = <&axis_subset_converter_10_8mipi_csi2_rx_subsyst_0>;
+                                };
                         };
 
                         mipi_csi_port0mipi_csi2_rx_subsyst_0: port@0 {
@@ -329,194 +200,361 @@
                 };
         };
 
-        mipi_csi2_rx_subsyst_0_phy: mipi_csi2_rx_subsyst_0_phy@1000 {
-                xlnx,data-lane3-io-position = <0x33>;
-                xlnx,data-lane1-txif2-io-position = <0x4>;
-                xlnx,clk-lane-txif3-io-loc-name = "IO_L1P_T0L_N0_DBC_64";
-                xlnx,dphy-txifs = <0x1>;
-                xlnx,en-act-lanes = <0x0>;
-                xlnx,en-bufg-on-wr-clk-out;
-                xlnx,data-lane1-io-position = <0x1e>;
-                xlnx,clk-io-swap = <0x0>;
-                xlnx,dphy-mode = <0x0>;
-                xlnx,en-debug-regs = <0x0>;
-                xlnx,data-lane1-txif4-byte = "All_Byte";
-                xlnx,data-lane2-txif4-io-loc = "AD7";
-                xlnx,data-lane5-byte = "All_Byte";
-                xlnx,dbg-ports-on = <0x0>;
-                xlnx,tx-riu-wr-gap = <0x12>;
-                xlnx,data-lane3-txif4-io-loc-name = "IO_L5P_T0U_N8_AD14P_64";
-                xlnx,txif3-hp-io-bank-selection = <0x40>;
-                xlnx,s50-logic = <0x0>;
-                xlnx,data-lane0-txif3-byte = "All_Byte";
-                xlnx,data-lane6-io-loc-name = "None";
-                xlnx,pll-clkoutphy-mode = "VCO";
-                xlnx,skewcal-periodic-time = <0x80>;
-                xlnx,data-lane3-txif2-io-loc-name = "IO_L5P_T0U_N8_AD14P_64";
-                xlnx,hs-line-rate = <0x390>;
-                xlnx,data-lane0-txif2-io-loc = "AE9";
-                xlnx,data-lane1-txif3-io-loc-name = "IO_L3P_T0L_N4_AD15P_64";
-                xlnx,data-lane4-io-loc-name = "None";
-                xlnx,data-lane0-io-loc = "E5";
-                xlnx,data-lane2-io-loc-name = "None";
-                xlnx,div4-clk-period = <0x85d9a0>;
-                xlnx,clk-lane-io-position = <0x1a>;
-                xlnx,en-timeout-regs = <0x0>;
-                xlnx,data-lane0-io-loc-name = "IO_L14P_T2L_N2_GC_66";
-                xlnx,dphy-preset = "CSI2RX_XLNX";
-                xlnx,data-lane3-txif2-io-loc = "AB7";
-                xlnx,dphytx-board-interface = "Custom";
-                xlnx,data-lane2-txif3-io-position = <0x33>;
-                xlnx,enable-shim-flop = <0x0>;
-                xlnx,highaddr = <0x1fff>;
-                xlnx,data-lane0-txif4-io-position = <0x2>;
-                xlnx,esc-clk-period = <0x32>;
-                xlnx,idly-group-name = "mipi_csi2rx_idly_group";
-                xlnx,lprx-disable-extport = <0x0>;
-                xlnx,data-lane0-txif3-io-loc = "AE9";
-                xlnx,pll-divclk-mult = <0x8>;
-                xlnx,hp-io-bank-selection = <0x42>;
-                xlnx,data-lane0-txif2-io-position = <0x2>;
-                xlnx,data-lane0-byte = "All_Byte";
-                xlnx,data-lane1-io-loc = "G6";
-                xlnx,en-hs-obuftds = <0x0>;
-                xlnx,data-lane3-txif4-byte = "All_Byte";
-                clock-names = "core_clk", "s_axi_aclk";
-                xlnx,data-lane2-txif3-byte = "All_Byte";
-                xlnx,data-lane3-txif3-io-loc = "AB7";
-                xlnx,init = <0x186a0>;
+        v_demosaic_0: v_demosaic@a0010000 {
+                xlnx,name = "v_demosaic_0";
+                xlnx,s-axi-ctrl-data-width = <0x20>;
+                interrupt-names = "interrupt";
+                xlnx,algorithm = <0x0>;
+                clock-names = "ap_clk";
+                xlnx,max-cols = <0x780>;
                 xlnx,edk-iptype = "PERIPHERAL";
-                xlnx,stretch-line-rate = <0x1194>;
-                xlnx,data-lane0-txif4-io-loc = "AE9";
-                xlnx,data-lane1-txif2-byte = "All_Byte";
-                xlnx,data-lane2-txif4-io-loc-name = "IO_L4P_T0U_N6_DBC_AD7P_64";
-                xlnx,data-lane3-byte = "All_Byte";
-                xlnx,en-clk300m = <0x0>;
-                xlnx,stable-clk-period = <0x5>;
-                xlnx,clk-lane-txif3-io-position = <0x0>;
-                xlnx,en-ssc = <0x0>;
-                xlnx,data-lane2-io-loc = "None";
-                xlnx,data-lane2-txif2-io-loc-name = "IO_L4P_T0U_N6_DBC_AD7P_64";
-                xlnx,xiphy-line-rate-min = <0x258>;
-                clocks = <&misc_clk_0>,
-                 <&zynqmp_clk 0x47>;
-                xlnx,data-lane0-txif3-io-loc-name = "IO_L2P_T0L_N2_64";
-                xlnx,is-hierarchy;
-                xlnx,hs-settle-ns = <0x91>;
-                xlnx,io-type = <0x0>;
-                xlnx,data-lane3-txif4-io-loc = "AB7";
-                xlnx,data-lane6-byte = "All_Byte";
-                xlnx,data-lane3-txif4-io-position = <0x33>;
-                xlnx,txif4-hp-io-bank-selection = <0x40>;
-                xlnx,data-lane6-io-position = <0x33>;
-                xlnx,data-lane0-txif4-byte = "All_Byte";
-                xlnx,data-lane3-txif2-io-position = <0x33>;
-                xlnx,txif1-createinst;
-                xlnx,txif4-instname = "tx64";
-                xlnx,data-lane4-io-position = <0x33>;
-                xlnx,data-lane1-txif3-io-position = <0x4>;
-                xlnx,data-lane1-txif2-io-loc = "AB8";
-                xlnx,data-lane3-io-loc = "None";
-                xlnx,dphyrx-board-interface = "som240_1_connector_mipi_csi_raspi";
-                xlnx,clk-lane-txif4-io-loc-name = "IO_L1P_T0L_N0_DBC_64";
-                xlnx,name = "mipi_csi2_rx_subsyst_0_phy";
-                xlnx,pll-clk0-divide = <0x8>;
-                xlnx,data-lane2-io-position = <0x33>;
-                xlnx,clk-lane-txif2-io-loc-name = "IO_L1P_T0L_N0_DBC_64";
-                xlnx,en-txsplt = <0x0>;
-                xlnx,data-lane0-io-position = <0x1c>;
-                xlnx,versal = <0x0>;
-                xlnx,wakeup = <0xf4240>;
-                xlnx,data-lane3-txif2-byte = "All_Byte";
-                xlnx,dl7-io-swap = <0x0>;
-                xlnx,data-lane7-io-loc-name = "None";
-                xlnx,dl6-io-swap = <0x0>;
-                xlnx,use-lane0-txreadyhs;
-                xlnx,data-lane1-txif3-io-loc = "AB8";
-                xlnx,data-lane3-txif3-io-loc-name = "IO_L5P_T0U_N8_AD14P_64";
-                xlnx,data-lane4-io-loc = "None";
-                xlnx,dl5-io-swap = <0x0>;
-                xlnx,cal-mode = "FIXED";
-                xlnx,pll-clk1-divide = <0x8>;
-                xlnx,txif3-instname = "tx64";
-                xlnx,data-lane1-txif4-io-loc-name = "IO_L3P_T0L_N4_AD15P_64";
-                xlnx,data-lane5-io-loc-name = "None";
-                xlnx,dl4-io-swap = <0x0>;
-                xlnx,master-riu;
-                xlnx,data-lane1-byte = "All_Byte";
-                xlnx,dl3-io-swap = <0x0>;
-                xlnx,data-lane1-txif2-io-loc-name = "IO_L3P_T0L_N4_AD15P_64";
-                xlnx,data-lane3-io-loc-name = "None";
-                xlnx,txif4-hp-io-bank-name = "64_(HP)";
-                xlnx,dl2-io-swap = <0x0>;
-                xlnx,hs-timeout = <0x10005>;
-                xlnx,mtbf-sync-stages = <0x3>;
-                xlnx,txif3-hp-io-bank-name = "64_(HP)";
-                xlnx,xsdb-intf-en = <0x0>;
-                xlnx,dl1-io-swap = <0x0>;
-                xlnx,example-simulation = <0x1>;
-                xlnx,data-lane1-io-loc-name = "IO_L15P_T2L_N4_AD11P_66";
-                xlnx,data-lane2-txif4-byte = "All_Byte";
-                xlnx,txif2-hp-io-bank-name = "64_(HP)";
-                xlnx,dl0-io-swap = <0x0>;
-                xlnx,fifo-rd-en-control;
-                xlnx,data-lane2-txif4-io-position = <0x33>;
-                xlnx,idly-tap = <0x0>;
-                xlnx,data-lane1-txif3-byte = "All_Byte";
-                xlnx,data-lane1-txif4-io-loc = "AB8";
-                xlnx,data-lane4-byte = "All_Byte";
-                xlnx,data-lane5-io-loc = "None";
-                xlnx,en-rxppi-as-mon = <0x0>;
-                xlnx,txif2-hp-io-bank-selection = <0x40>;
-                xlnx,data-lane2-txif2-io-position = <0x33>;
-                compatible = "xlnx,mipi-dphy-4.3";
-                xlnx,en-reg-if = <0x1>;
-                xlnx,txpll-clkin-period = <0x85d9a0>;
-                xlnx,data-lane0-txif2-byte = "All_Byte";
-                xlnx,ddr-clk-period = <0x217280>;
-                xlnx,data-lane0-txif3-io-position = <0x2>;
-                xlnx,clk-lane-txif2-io-loc = "AC9";
-                xlnx,txif2-instname = "tx64";
-                xlnx,en-debug-tx-calib = <0x0>;
-                xlnx,clk-lane-io-loc = "D7";
-                xlnx,esc-timeout = <0x6400>;
-                xlnx,data-lane7-byte = "All_Byte";
-                xlnx,clk-lane-io-loc-name = "IO_L13P_T2L_N0_GC_QBC_66";
-                xlnx,rx-equalization = "EQ_LEVEL4";
-                xlnx,tx-output-impedance;
-                xlnx,data-lane6-io-loc = "None";
-                xlnx,supportlevel;
-                xlnx,pll-divclk-divide = <0x1>;
-                xlnx,en-ext-tap = <0x0>;
-                xlnx,data-lane2-txif2-io-loc = "AD7";
-                xlnx,clk-lane-txif4-io-position = <0x0>;
-                xlnx,clk-lane-txif3-io-loc = "AC9";
-                xlnx,data-lane2-txif3-io-loc-name = "IO_L4P_T0U_N6_DBC_AD7P_64";
-                xlnx,en-dcts-logic = <0x0>;
-                xlnx,en-io-sel = <0x1>;
-                xlnx,data-lane0-txif4-io-loc-name = "IO_L2P_T0L_N2_64";
-                xlnx,clk-lane-txif2-io-position = <0x0>;
-                reg = <0x0 0xa0031000 0x0 0x1000>;
-                xlnx,txif1-instname = "tx66";
-                xlnx,ip-name = "mipi_dphy";
-                xlnx,data-lane0-txif2-io-loc-name = "IO_L2P_T0L_N2_64";
-                xlnx,data-lane3-txif3-byte = "All_Byte";
-                xlnx,data-lane7-io-loc = "None";
-                xlnx,data-lane7-io-position = <0x33>;
-                xlnx,dphy-lanes = <0x2>;
-                xlnx,en-txcalib-sim = <0x0>;
-                xlnx,data-lane3-txif3-io-position = <0x33>;
-                xlnx,en-tx-algo = <0x0>;
-                xlnx,lpx-period = <0x32>;
-                xlnx,data-lane2-txif2-byte = "All_Byte";
-                xlnx,data-lane2-txif3-io-loc = "AD7";
-                xlnx,hp-io-bank-name = "66_(HP)_(Half , Bank)";
-                xlnx,data-lane5-io-position = <0x33>;
-                xlnx,data-lane1-txif4-io-position = <0x4>;
-                xlnx,clk-lane-txif4-io-loc = "AC9";
-                xlnx,skewcal-first-time = <0x1000>;
-                xlnx,en-dphy-io = <0x1>;
-                xlnx,data-lane2-byte = "All_Byte";
+                xlnx,max-data-width = <0x8>;
+                xlnx,samples-per-clock = <0x1>;
+                xlnx,enable-zipper-removal;
+                xlnx,s-axi-ctrl-addr-width = <0x6>;
+                clocks = <&misc_clk_1>;
+                reg = <0x0 0xa0010000 0x0 0x10000>;
+                xlnx,ip-name = "v_demosaic";
+                xlnx,use-uram = <0x1>;
+                xlnx,max-rows = <0x438>;
+                interrupt-parent = <&gic>;
+                xlnx,max-height = <0x438>;
+                reset-gpios = <&gpio 0x4e 0x1>;
+                xlnx,max-width = <0x780>;
+                compatible = "xlnx,v-demosaic-1.1", "xlnx,v-demosaic";
+                interrupts = <0x0 0x6a 0x4>;
+
+                demosaic_portsv_demosaic_0: ports {
+                        #size-cells = <0x0>;
+                        #address-cells = <0x1>;
+
+                        demosaic_port1v_demosaic_0: port@1 {
+                                reg = <0x1>;
+
+                                demo_outv_demosaic_0: endpoint {
+                                        remote-endpoint = <&v_gamma_lut_0v_demosaic_0>;
+                                };
+                        };
+
+                        demosaic_port0v_demosaic_0: port@0 {
+                                reg = <0x0>;
+
+                                v_demosaic_0axis_subset_converter_10_8: endpoint {
+                                        remote-endpoint = <&axis_subset_converter_10_8v_demosaic_0>;
+                                };
+                        };
+                };
+        };
+
+        v_frmbuf_wr_0: v_frmbuf_wr@a0020000 {
+                xlnx,aximm-data-width = <0x40>;
+                xlnx,num-video-components = <0x3>;
+                xlnx,has-y-u-v12-m16le = <0x0>;
+                xlnx,has-y-u-v8-420 = <0x0>;
+                xlnx,max-data-width = <0x8>;
+                xlnx,has-y-u-v10-l16le = <0x0>;
+                xlnx,has-y-uv16 = <0x0>;
+                xlnx,has-yuvx12 = <0x0>;
+                #dma-cells = <0x1>;
+                xlnx,has-y-uv12-l16le = <0x0>;
+                xlnx,has-yuvx10 = <0x0>;
+                xlnx,max-rows = <0x438>;
+                xlnx,has-y-uv12 = <0x0>;
+                xlnx,has-y-uv10-m16le = <0x0>;
+                xlnx,has-y-uv10 = <0x0>;
+                xlnx,has-y8 = <0x0>;
+                xlnx,has-y-uv12-420-l16le = <0x0>;
+                xlnx,has-y-uv10-420-m16le = <0x0>;
+                xlnx,s-axi-ctrl-data-width = <0x20>;
+                clock-names = "ap_clk";
+                xlnx,dma-addr-width = <0x20>;
+                xlnx,has-yuvx8 = <0x1>;
+                xlnx,is-tile-format = <0x0>;
+                xlnx,has-interlaced = <0x0>;
+                xlnx,edk-iptype = "PERIPHERAL";
+                xlnx,has-yuv16 = <0x0>;
+                xlnx,has-y-u-v12 = <0x0>;
+                xlnx,dma-align = <0x8>;
+                xlnx,has-y16 = <0x0>;
+                clocks = <&misc_clk_1>;
+                xlnx,has-y-u-v10 = <0x0>;
+                xlnx,has-alpha = <0x0>;
+                xlnx,has-y12-l16le = <0x0>;
+                xlnx,has-y12 = <0x0>;
+                xlnx,has-y10-m16le = <0x0>;
+                xlnx,has-y-uv16-420 = <0x0>;
+                xlnx,has-y10 = <0x0>;
+                interrupts = <0x0 0x6c 0x4>;
+                xlnx,name = "v_frmbuf_wr_0";
+                xlnx,has-y-uv12-420 = <0x0>;
+                xlnx,has-y-uv10-420 = <0x0>;
+                xlnx,has-yuva8 = <0x0>;
+                xlnx,has-yuv8 = <0x1>;
+                xlnx,max-cols = <0x780>;
+                xlnx,video-width = <0x8>;
+                xlnx,has-y-u-v12-l16le = <0x0>;
+                xlnx,has-y-u-v10-m16le = <0x0>;
+                xlnx,aximm-addr-width = <0x20>;
+                xlnx,aximm-burst-length = <0x10>;
+                xlnx,has-rgbx12 = <0x0>;
+                xlnx,has-y-uv12-m16le = <0x0>;
+                xlnx,use-uram = <0x0>;
+                xlnx,has-uyvy8 = <0x0>;
+                xlnx,aximm-num-outstanding = <0x4>;
+                interrupt-parent = <&gic>;
+                xlnx,has-rgbx10 = <0x0>;
+                xlnx,has-y-uv10-l16le = <0x0>;
+                xlnx,has-rgbx8 = <0x1>;
+                xlnx,has-bgrx8 = <0x1>;
+                xlnx,vid-formats = "rgb888", "bgr888", "xbgr8888", "xrgb8888", "vuy888", "xvuy8888", "nv12";
+                xlnx,has-rgb16 = <0x0>;
+                xlnx,max-width = <0x780>;
+                compatible = "xlnx,v-frmbuf-wr-3.1", "xlnx,v-frmbuf-wr-v3.0", "xlnx,axi-frmbuf-wr-v2.2";
+                xlnx,has-y-uv12-420-m16le = <0x0>;
+                interrupt-names = "interrupt";
+                xlnx,has-y-uv10-420-l16le = <0x0>;
+                xlnx,has-y-u-v8 = <0x0>;
+                xlnx,has-yuyv8 = <0x0>;
+                xlnx,has-y-uv8-420 = <0x1>;
+                xlnx,has-rgb8 = <0x1>;
+                xlnx,has-bgr8 = <0x1>;
+                xlnx,max-nr-planes = <0x3>;
+                xlnx,samples-per-clock = <0x1>;
+                xlnx,pixels-per-clock = <0x1>;
+                xlnx,s-axi-ctrl-addr-width = <0x7>;
+                reg = <0x0 0xa0020000 0x0 0x10000>;
+                xlnx,has-y12-m16le = <0x0>;
+                xlnx,ip-name = "v_frmbuf_wr";
+                xlnx,has-rgba8 = <0x0>;
+                xlnx,has-bgra8 = <0x0>;
+                xlnx,has-y10-l16le = <0x0>;
+                xlnx,max-height = <0x438>;
+                reset-gpios = <&gpio 0x52 0x1>;
+                xlnx,has-y-uv8 = <0x0>;
+        };
+
+        v_gamma_lut_0: v_gamma_lut@a0030000 {
+                xlnx,name = "v_gamma_lut_0";
+                xlnx,s-axi-ctrl-data-width = <0x20>;
+                interrupt-names = "interrupt";
+                clock-names = "ap_clk";
+                xlnx,max-cols = <0x780>;
+                xlnx,edk-iptype = "PERIPHERAL";
+                xlnx,samples-per-clock = <0x1>;
+                xlnx,max-data-width = <0x8>;
+                xlnx,s-axi-ctrl-addr-width = <0xd>;
+                clocks = <&misc_clk_1>;
+                reg = <0x0 0xa0030000 0x0 0x10000>;
+                xlnx,ip-name = "v_gamma_lut";
+                xlnx,max-rows = <0x438>;
+                interrupt-parent = <&gic>;
+                xlnx,max-height = <0x438>;
+                reset-gpios = <&gpio 0x4f 0x1>;
+                xlnx,max-width = <0x780>;
+                compatible = "xlnx,v-gamma-lut-1.1", "xlnx,v-gamma-lut";
+                interrupts = <0x0 0x6b 0x4>;
+
+                gamma_portsv_gamma_lut_0: ports {
+                        #size-cells = <0x0>;
+                        #address-cells = <0x1>;
+
+                        gamma_port1v_gamma_lut_0: port@1 {
+                                reg = <0x1>;
+                                xlnx,video-width = <0x8>;
+
+                                gamma_outv_gamma_lut_0: endpoint {
+                                        remote-endpoint = <&v_proc_ss_cscv_gamma_lut_0>;
+                                };
+                        };
+
+                        gamma_port0v_gamma_lut_0: port@0 {
+                                reg = <0x0>;
+                                xlnx,video-width = <0x8>;
+
+                                v_gamma_lut_0v_demosaic_0: endpoint {
+                                        remote-endpoint = <&demo_outv_demosaic_0>;
+                                };
+                        };
+                };
+        };
+
+        v_proc_ss_csc: v_proc_ss@a0040000 {
+                csc-present = <0x1>;
+                xlnx,v-chroma-algorithm = <0x2>;
+                xlnx,samples-per-clk = <0x1>;
+                xlnx,aximm-data-width = <0x40>;
+                xlnx,num-video-components = <0x3>;
+                xlnx,write-fifo-depth = <0x80>;
+                xlnx,enable-dma;
+                xlnx,max-data-width = <0x8>;
+                xlnx,h-scaler-phases = <0x40>;
+                xlnx,scaler-use-uram = <0x0>;
+                xlnx,max-rows = <0x438>;
+                xlnx,h-chroma-taps = <0x4>;
+                xlnx,highaddr = <0xa004ffff>;
+                router-present = <0x0>;
+                clock-names = "aclk";
+                lbox-present = <0x0>;
+                rstaximm-present = <0x0>;
+                xlnx,edk-iptype = "PERIPHERAL";
+                clocks = <&misc_clk_1>;
+                xlnx,v-scaler-phases = <0x40>;
+                xlnx,scaler-algorithm = <0x2>;
+                xlnx,csc-enable-422 = "";
+                xlnx,name = "v_proc_ss_csc";
+                vdma-present = <0x0>;
+                xlnx,read-fifo-depth = <0x80>;
+                xlnx,colorspace-support = <0x0>;
+                xlnx,max-cols = <0x780>;
+                xlnx,video-width = <0x8>;
+                xlnx,scaler-enable-422;
+                xlnx,v-scaler-taps = <0x6>;
+                xlnx,aximm-addr-width = <0x20>;
+                xlnx,aximm-burst-length = <0x10>;
+                xlnx,use-uram = <0x0>;
+                xlnx,vcresample-use-uram = <0x0>;
+                xlnx,vdma-aximm-addr-width = <0x20>;
+                xlnx,aximm-num-outstanding = <0x10>;
+                xlnx,max-width = <0x780>;
+                xlnx,csc-enable-window = "true";
+                compatible = "xlnx,v-proc-ss-2.3", "xlnx,v-vpss-csc";
+                xlnx,deint-use-uram = <0x0>;
+                xlnx,chroma-algorithm = <0x2>;
+                xlnx,csc-use-uram = <0x0>;
+                xlnx,topology = <0x3>;
+                deint-present = <0x0>;
+                xlnx,h-scaler-taps = <0x6>;
+                xlnx,deint-motion-adaptive;
+                reg = <0x0 0xa0040000 0x0 0x10000>;
+                hscale-present = <0x0>;
+                xlnx,enable-interlaced;
+                xlnx,ip-name = "v_proc_ss";
+                vscale-present = <0x0>;
+                rstaxis-present = <0x0>;
+                xlnx,max-height = <0x438>;
+                reset-gpios = <&gpio 0x50 0x1>;
+                csc-connected = <&v_proc_ss_csc_csc>;
+                xlnx,h-chroma-algorithm = <0x2>;
+                hcrsmplr-present = <0x0>;
+                xlnx,v-chroma-taps = <0x4>;
+
+                csc_portsv_proc_ss_csc: ports {
+                        #size-cells = <0x0>;
+                        #address-cells = <0x1>;
+
+                        csc_port1v_proc_ss_csc: port@1 {
+                                xlnx,video-format = <0x3>;
+                                reg = <0x1>;
+                                xlnx,video-width = <0x8>;
+
+                                csc_outv_proc_ss_csc: endpoint {
+                                        remote-endpoint = <&v_proc_ss_scalerv_proc_ss_csc>;
+                                };
+                        };
+
+                        csc_port0v_proc_ss_csc: port@0 {
+                                xlnx,video-format = <0x3>;
+                                reg = <0x0>;
+                                xlnx,video-width = <0x8>;
+
+                                v_proc_ss_cscv_gamma_lut_0: endpoint {
+                                        remote-endpoint = <&gamma_outv_gamma_lut_0>;
+                                };
+                        };
+                };
+        };
+
+        v_proc_ss_scaler: v_proc_ss@a0080000 {
+                csc-present = <0x0>;
+                xlnx,v-chroma-algorithm = <0x2>;
+                xlnx,samples-per-clk = <0x1>;
+                xlnx,aximm-data-width = <0x40>;
+                xlnx,num-video-components = <0x3>;
+                xlnx,write-fifo-depth = <0x80>;
+                xlnx,enable-dma;
+                xlnx,max-data-width = <0x8>;
+                hscale-connected = <&v_proc_ss_scaler_hsc>;
+                xlnx,h-scaler-phases = <0x40>;
+                xlnx,scaler-use-uram = <0x0>;
+                xlnx,max-rows = <0x438>;
+                xlnx,h-chroma-taps = <0x4>;
+                xlnx,highaddr = <0xa00bffff>;
+                router-present = <0x0>;
+                clock-names = "aclk_axis", "aclk_ctrl";
+                lbox-present = <0x0>;
+                xlnx,edk-iptype = "PERIPHERAL";
+                xlnx,max-num-phases = <0x40>;
+                clocks = <&misc_clk_1>,
+                 <&misc_clk_1>;
+                xlnx,v-scaler-phases = <0x40>;
+                xlnx,scaler-algorithm = <0x2>;
+                xlnx,enable-csc = "false";
+                xlnx,pix-per-clk = <0x1>;
+                xlnx,num-vert-taps = <0x6>;
+                xlnx,csc-enable-422 = "true";
+                xlnx,name = "v_proc_ss_scaler";
+                vdma-present = <0x0>;
+                xlnx,read-fifo-depth = <0x80>;
+                xlnx,colorspace-support = <0x0>;
+                xlnx,max-cols = <0x780>;
+                xlnx,video-width = <0x8>;
+                xlnx,scaler-enable-422;
+                xlnx,v-scaler-taps = <0x6>;
+                xlnx,aximm-addr-width = <0x20>;
+                xlnx,aximm-burst-length = <0x10>;
+                vscale-connected = <&v_proc_ss_scaler_vsc>;
+                rstaxis-connected = <&v_proc_ss_scaler_reset_sel_axis>;
+                xlnx,use-uram = <0x0>;
+                xlnx,vcresample-use-uram = <0x0>;
+                xlnx,vdma-aximm-addr-width = <0x20>;
+                xlnx,aximm-num-outstanding = <0x10>;
+                xlnx,max-width = <0x780>;
+                xlnx,csc-enable-window = "true";
+                compatible = "xlnx,v-proc-ss-2.3", "xlnx,v-vpss-scaler-2.2";
+                xlnx,deint-use-uram = <0x0>;
+                xlnx,chroma-algorithm = <0x2>;
+                xlnx,csc-use-uram = <0x0>;
+                xlnx,topology = <0x0>;
+                deint-present = <0x0>;
+                xlnx,h-scaler-taps = <0x6>;
+                xlnx,num-hori-taps = <0x6>;
+                xlnx,deint-motion-adaptive;
+                reg = <0x0 0xa0080000 0x0 0x40000>;
+                hscale-present = <0x1>;
+                xlnx,enable-interlaced;
+                xlnx,ip-name = "v_proc_ss";
+                vscale-present = <0x1>;
+                rstaxis-present = <0x1>;
+                xlnx,max-height = <0x438>;
+                reset-gpios = <&gpio 0x51 0x1>;
+                hcrsmplr-present = <0x0>;
+                xlnx,h-chroma-algorithm = <0x2>;
+                xlnx,v-chroma-taps = <0x4>;
+
+                scaler_portsv_proc_ss_scaler: ports {
+                        #size-cells = <0x0>;
+                        #address-cells = <0x1>;
+
+                        scaler_port1v_proc_ss_scaler: port@1 {
+                                xlnx,video-format = <0x3>;
+                                reg = <0x1>;
+                                xlnx,video-width = <0x8>;
+
+                                sca_outv_proc_ss_scaler: endpoint {
+                                        remote-endpoint = <&v_frmbuf_wr_0v_proc_ss_scaler>;
+                                };
+                        };
+
+                        scaler_port0v_proc_ss_scaler: port@0 {
+                                xlnx,video-format = <0x3>;
+                                reg = <0x0>;
+                                xlnx,video-width = <0x8>;
+
+                                v_proc_ss_scalerv_proc_ss_csc: endpoint {
+                                        remote-endpoint = <&csc_outv_proc_ss_csc>;
+                                };
+                        };
+                };
         };
 
         mipi_csi2_rx_subsyst_0_rx: mipi_csi2_rx_subsyst_0_rx@0 {
@@ -530,8 +568,8 @@
                 xlnx,hp-io-bank-selection = <0x42>;
                 xlnx,yuv420-buf-dpth = <0x80>;
                 clock-names = "core_clk", "dl0_rxbyteclkhs", "dl1_rxbyteclkhs", "m_axis_aclk", "s_axi_aclk", "video_aclk";
-                xlnx,csi-opt2-crc = <0x0>;
-                xlnx,cmn-pxl-format = "YUV422_8bit";
+                xlnx,csi-opt2-crc = <0x1>;
+                xlnx,cmn-pxl-format = "RAW10";
                 xlnx,edk-iptype = "PERIPHERAL";
                 xlnx,csi-vc-off-9 = <0xa>;
                 xlnx,phy-mode = "DPHY";
@@ -539,15 +577,15 @@
                 xlnx,csi-vc-off-8 = <0x9>;
                 xlnx,csi-vc-off-7 = <0x8>;
                 xlnx,mipi-slv-int = <0x0>;
-                xlnx,axis-fifo-dcnt-width = <0xb>;
-                clocks = <&misc_clk_0>,
-                 <&misc_clk_1>,
+                xlnx,axis-fifo-dcnt-width = <0xc>;
+                clocks = <&misc_clk_1>,
+                 <&misc_clk_2>,
+                 <&misc_clk_2>,
                  <&misc_clk_1>,
                  <&misc_clk_0>,
-                 <&zynqmp_clk 0x47>,
-                 <&misc_clk_0>;
+                 <&misc_clk_1>;
                 xlnx,csi-vc-off-6 = <0x7>;
-                xlnx,axis-fifo-depth = <0x800>;
+                xlnx,axis-fifo-depth = <0x1000>;
                 xlnx,is-hierarchy;
                 xlnx,csi-vc-off-5 = <0x6>;
                 xlnx,csi-lanes = <0x2>;
@@ -576,8 +614,152 @@
                 xlnx,axis-tuser-width = <0x60>;
                 xlnx,cmn-inc-vfb;
                 xlnx,ppi-sig-width = <0x0>;
-                reg = <0x0 0xa0030000 0x0 0x1000>;
+                reg = <0x0 0x80002000 0x0 0x1000>;
                 xlnx,ip-name = "mipi_csi2_rx_ctrl";
+        };
+
+        v_proc_ss_csc_csc: v_proc_ss_csc_csc@0 {
+                xlnx,name = "v_proc_ss_csc_csc";
+                xlnx,s-axi-ctrl-data-width = <0x20>;
+                clock-names = "ap_clk";
+                xlnx,csc-use-uram = <0x0>;
+                xlnx,v-csc-max-height = <0x438>;
+                xlnx,enable-window = <0x1>;
+                xlnx,enable-422 = <0x1>;
+                xlnx,edk-iptype = "PERIPHERAL";
+                xlnx,enable-420 = <0x1>;
+                xlnx,max-data-width = <0x8>;
+                xlnx,samples-per-clock = <0x1>;
+                xlnx,s-axi-ctrl-addr-width = <0x9>;
+                clocks = <&misc_clk_1>;
+                reg = <0x0 0xa0040000 0x0 0x10000>;
+                xlnx,is-hierarchy;
+                xlnx,ip-name = "v_csc";
+                xlnx,v-csc-max-width = <0x780>;
+                compatible = "xlnx,v-csc-1.1";
+        };
+
+        v_proc_ss_scaler_hsc: v_proc_ss_scaler_hsc@0 {
+                xlnx,name = "v_proc_ss_scaler_hsc";
+                xlnx,s-axi-ctrl-data-width = <0x20>;
+                xlnx,taps = <0x6>;
+                xlnx,num-video-components = <0x3>;
+                clock-names = "ap_clk";
+                xlnx,max-cols = <0x780>;
+                xlnx,enable-422 = <0x1>;
+                xlnx,edk-iptype = "PERIPHERAL";
+                xlnx,enable-420 = <0x1>;
+                xlnx,max-data-width = <0x8>;
+                xlnx,samples-per-clock = <0x1>;
+                xlnx,s-axi-ctrl-addr-width = <0x10>;
+                clocks = <&misc_clk_1>;
+                reg = <0x0 0xa0080000 0x0 0x10000>;
+                xlnx,is-hierarchy;
+                xlnx,ip-name = "v_hscaler";
+                xlnx,max-rows = <0x438>;
+                xlnx,scaler-use-uram = <0x0>;
+                xlnx,enable-csc = <0x0>;
+                xlnx,phase-shift = <0x6>;
+                compatible = "xlnx,v-hscaler-1.1";
+                xlnx,scale-mode = <0x2>;
+        };
+
+        v_proc_ss_scaler_reset_sel_axis: v_proc_ss_scaler_reset_sel_axis@10000 {
+                xlnx,all-inputs = <0x0>;
+                xlnx,name = "v_proc_ss_scaler_reset_sel_axis";
+                xlnx,tri-default = <0xffffffff>;
+                clock-names = "s_axi_aclk";
+                xlnx,gpio2-width = <0x20>;
+                xlnx,dout-default-2 = <0x0>;
+                xlnx,edk-iptype = "PERIPHERAL";
+                xlnx,gpio2-board-interface = "Custom";
+                xlnx,interrupt-present = <0x0>;
+                device_type = "gpio";
+                gpio-controller;
+                xlnx,all-outputs-2 = <0x0>;
+                clocks = <&misc_clk_1>;
+                xlnx,all-inputs-2 = <0x0>;
+                reg = <0x0 0xa0090000 0x0 0x10000>;
+                xlnx,tri-default-2 = <0xffffffff>;
+                xlnx,is-hierarchy;
+                xlnx,ip-name = "axi_gpio";
+                xlnx,is-dual = <0x0>;
+                xlnx,dout-default = <0x0>;
+                xlnx,gpio-width = <0x2>;
+                #gpio-cells = <0x2>;
+                xlnx,all-outputs = <0x0>;
+                compatible = "xlnx,axi-gpio-2.0", "xlnx,xps-gpio-1.00.a";
+                xlnx,gpio-board-interface = "Custom";
+        };
+
+        v_proc_ss_scaler_vsc: v_proc_ss_scaler_vsc@20000 {
+                xlnx,name = "v_proc_ss_scaler_vsc";
+                xlnx,s-axi-ctrl-data-width = <0x20>;
+                xlnx,taps = <0x6>;
+                xlnx,num-video-components = <0x3>;
+                clock-names = "ap_clk";
+                xlnx,max-cols = <0x780>;
+                xlnx,edk-iptype = "PERIPHERAL";
+                xlnx,max-data-width = <0x8>;
+                xlnx,enable-420 = <0x1>;
+                xlnx,samples-per-clock = <0x1>;
+                xlnx,s-axi-ctrl-addr-width = <0xc>;
+                clocks = <&misc_clk_1>;
+                reg = <0x0 0xa00a0000 0x0 0x10000>;
+                xlnx,is-hierarchy;
+                xlnx,ip-name = "v_vscaler";
+                xlnx,max-rows = <0x438>;
+                xlnx,scaler-use-uram = <0x0>;
+                xlnx,phase-shift = <0x6>;
+                compatible = "xlnx,v-vscaler-1.1";
+                xlnx,scale-mode = <0x2>;
+        };
+
+        axis_subset_converter_10_8: axis_subsetaxis_subset_converter_10_8@0 {
+                compatible = "xlnx,axis-subsetconv-1.1";
+
+                axis_subset_portsaxis_subset_converter_10_8: ports {
+                        #size-cells = <0x0>;
+                        #address-cells = <0x1>;
+
+                        axis_subset_port0mipi_csi2_rx_subsyst_0: port@0 {
+                                xlnx,video-format = <0xc>;
+                                reg = <0x0>;
+
+                                axis_subset_converter_10_8mipi_csi2_rx_subsyst_0: endpoint {
+                                        remote-endpoint = <&mipi_csi2_rx_subsyst_0axis_subset_converter_10_8>;
+                                };
+                        };
+
+                        axis_subset_port1axis_subset_converter_10_8: port@1 {
+                                xlnx,video-format = <0xc>;
+                                reg = <0x1>;
+
+                                axis_subset_converter_10_8v_demosaic_0: endpoint {
+                                        remote-endpoint = <&v_demosaic_0axis_subset_converter_10_8>;
+                                };
+                        };
+                };
+        };
+
+        vcap_v_proc_ss_scaler {
+                dma-names = "port0";
+                dmas = <&v_frmbuf_wr_0 0x0>;
+                compatible = "xlnx,video";
+
+                vcap_portsv_proc_ss_scaler: ports {
+                        #size-cells = <0x0>;
+                        #address-cells = <0x1>;
+
+                        vcap_portv_proc_ss_scaler: port@0 {
+                                reg = <0x0>;
+                                direction = "input";
+
+                                v_frmbuf_wr_0v_proc_ss_scaler: endpoint {
+                                        remote-endpoint = <&sca_outv_proc_ss_scaler>;
+                                };
+                        };
+                };
         };
 };
 

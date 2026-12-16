@@ -1,0 +1,147 @@
+/*
+ * KV260 J9 IMX219 on arducam_imx219_test.bit
+ * kv260-pl-firmware includes this after the generated pl.dtso.
+ * Keep the generated PL links, reset GPIOs, clocks and capture DMA.
+ * Camera enable is held high in hardware.
+ */
+/ {
+    fragment@100 {
+        target-path = "/";
+        __overlay__ {
+            cam_imx219_clk: kv260-camera-clock {
+                compatible = "fixed-clock";
+                #clock-cells = <0>;
+                clock-frequency = <24000000>;
+            };
+            cam_imx219_vana: kv260-camera-vana {
+                compatible = "regulator-fixed";
+                regulator-name = "kv260-imx219-vana";
+                regulator-min-microvolt = <2800000>;
+                regulator-max-microvolt = <2800000>;
+            };
+            cam_imx219_vdig: kv260-camera-vdig {
+                compatible = "regulator-fixed";
+                regulator-name = "kv260-imx219-vdig";
+                regulator-min-microvolt = <1800000>;
+                regulator-max-microvolt = <1800000>;
+            };
+            cam_imx219_vddl: kv260-camera-vddl {
+                compatible = "regulator-fixed";
+                regulator-name = "kv260-imx219-vddl";
+                regulator-min-microvolt = <1200000>;
+                regulator-max-microvolt = <1200000>;
+            };
+        };
+    };
+};
+
+&axi_iic_0 {
+    status = "okay";
+    clock-frequency = <400000>;
+    #address-cells = <1>;
+    #size-cells = <0>;
+    iic_mux_0: i2c_mux@74 { /* u18 */
+        compatible = "nxp,pca9546";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x74>;
+        isa0_i2c0: i2c@0 {
+            reg = <0>;
+        };
+        isa1_i2c1: i2c@1 {
+            reg = <1>;
+        };
+        rpi_i2c2: i2c@2 {
+            #address-cells = <1>;
+            #size-cells = <0>;
+            reg = <2>;
+            imx219: sensor@10 {
+                compatible = "sony,imx219";
+                reg = <0x10>;
+                clocks = <&cam_imx219_clk>;
+                VANA-supply = <&cam_imx219_vana>;   /* 2.8v */
+                VDIG-supply = <&cam_imx219_vdig>;   /* 1.8v */
+                VDDL-supply = <&cam_imx219_vddl>;   /* 1.2v */
+                port {
+                    imx219_0: endpoint {
+                        remote-endpoint = <&mipi_csi_inmipi_csi2_rx_subsyst_0>;
+                        data-lanes = <1 2>;
+                        clock-lanes = <0>;
+                        clock-noncontinuous;
+                        link-frequencies = /bits/ 64 <456000000>;
+                    };
+                };
+            };
+        };
+        /* Mux channel 3 is unused. */
+    };
+};
+
+/* CSI-2 RAW10 uses a 16-bit AXI stream into the subset converter. */
+&mipi_csi2_rx_subsyst_0 {
+    /delete-property/ xlnx,en-vcx;
+    xlnx,axis-tdata-width = <16>;
+};
+
+&mipi_csi_inmipi_csi2_rx_subsyst_0 {
+    remote-endpoint = <&imx219_0>;
+    clock-lanes = <0>;
+    data-lanes = <1 2>;
+    clock-noncontinuous;
+};
+
+&mipi_csi_port0mipi_csi2_rx_subsyst_0 {
+    xlnx,video-width = <10>;
+};
+
+&mipi_csi_port1mipi_csi2_rx_subsyst_0 {
+    xlnx,video-width = <10>;
+};
+
+/* axis_subset_converter_10_8 maps TDATA[9:2] to RAW8. */
+&axis_subset_port0mipi_csi2_rx_subsyst_0 {
+    xlnx,video-width = <10>;
+    xlnx,cfa-pattern = "rggb";
+};
+
+&axis_subset_port1axis_subset_converter_10_8 {
+    xlnx,video-width = <8>;
+    xlnx,cfa-pattern = "rggb";
+};
+
+&demosaic_port0v_demosaic_0 {
+    xlnx,video-format = <12>; /* XVIP_VF_MONO_SENSOR */
+    xlnx,video-width = <8>;
+    xlnx,cfa-pattern = "rggb";
+};
+
+/* XVIP_VF_RBG is the Xilinx component order for the RGB path. */
+&demosaic_port1v_demosaic_0 {
+    xlnx,video-format = <2>;
+    xlnx,video-width = <8>;
+};
+
+&gamma_port0v_gamma_lut_0 {
+    xlnx,video-format = <2>;
+};
+
+&gamma_port1v_gamma_lut_0 {
+    xlnx,video-format = <2>;
+};
+
+&csc_port0v_proc_ss_csc {
+    xlnx,video-format = <2>;
+};
+
+&csc_port1v_proc_ss_csc {
+    xlnx,video-format = <2>;
+};
+
+&scaler_port0v_proc_ss_scaler {
+    xlnx,video-format = <2>;
+};
+
+/* Keep the generated YUV420 output and NV12-capable framebuffer. */
+&v_proc_ss_scaler {
+    /delete-property/ xlnx,enable-csc;
+};
