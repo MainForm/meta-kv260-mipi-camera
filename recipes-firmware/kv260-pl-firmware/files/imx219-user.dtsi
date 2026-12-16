@@ -1,5 +1,5 @@
 /*
- * KV260 J9 IMX219 on arducam_imx219_test.bit
+ * KV260 J9 IMX219 on imx219_with_vcu.bit
  * kv260-pl-firmware includes this after the generated pl.dtso.
  * Keep the generated PL links, reset GPIOs, clocks and capture DMA.
  * Camera enable is held high in hardware.
@@ -144,4 +144,18 @@
 /* Keep the generated YUV420 output and NV12-capable framebuffer. */
 &v_proc_ss_scaler {
     /delete-property/ xlnx,enable-csc;
+};
+
+/*
+ * SDT 2026.1 emits legacy 4K HEVC defaults alongside the actual HDL
+ * parameters. Keep the generated AL5E, clocks, SPI 109 and EMIO[5].
+ */
+&vcu_0 {
+    /delete-property/ xlnx,enabledecoder;
+    /delete-property/ xlnx,enable-decoder;
+    xlnx,encodercoding = "H.264";
+    xlnx,enchorresolution = <1920>;
+    xlnx,encverresolution = <1080>;
+    xlnx,encoderchromaformat = "4_2_0";
+    xlnx,encodercolordepth = <8>;
 };

@@ -11,6 +11,7 @@ IMAGE_INSTALL:append = " kv260-pl-firmware fpga-manager-script kv260-pl-autoload
 IMAGE_INSTALL:append = " v4l-utils media-ctl i2c-tools libgpiod-tools"
 
 # Camera -> packed YUYV -> JPEG -> RTP/UDP, plus a test pattern for network checks.
+# VCU hardware accelerated H.264/H.265 encoding and decoding
 IMAGE_INSTALL:append = " \
     gstreamer1.0 \
     gstreamer1.0-plugins-base-videoconvertscale \
@@ -19,6 +20,8 @@ IMAGE_INSTALL:append = " \
     gstreamer1.0-plugins-good-jpeg \
     gstreamer1.0-plugins-good-rtp \
     gstreamer1.0-plugins-good-udp \
+    gstreamer1.0-omx \
+    gstreamer1.0-plugins-bad-videoparsersbad \
 "
 
 # 네트워크 및 WIFI 관련 패키지

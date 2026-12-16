@@ -2,7 +2,7 @@
 /plugin/;
 
 &fpga_full {
-        firmware-name = "arducam_imx219_test.bit.bin";
+        firmware-name = "imx219_with_vcu.bit.bin";
 
         misc_clk_1: misc_clk_1 {
                 #clock-cells = <0x0>;
@@ -20,12 +20,20 @@
                 clock-div = <0x3e8>;
         };
 
-        misc_clk_2: misc_clk_2 {
+        misc_clk_3: misc_clk_3 {
                 #clock-cells = <0x0>;
                 clocks = <&zynqmp_clk 0x47>;
                 clock-mult = <0x474>;
                 compatible = "fixed-factor-clock";
                 clock-div = <0x3e8>;
+        };
+
+        misc_clk_2: misc_clk_2 {
+                #clock-cells = <0x0>;
+                clocks = <&zynqmp_clk 0x47>;
+                clock-mult = <0x3e8>;
+                compatible = "fixed-factor-clock";
+                clock-div = <0x7d0>;
         };
 
         clocking0: clocking0 {
@@ -557,6 +565,153 @@
                 };
         };
 
+        vcu_0: vcu@a0100000 {
+                xlnx,dechorresolution = <0xf00>;
+                xlnx,coreclkfreq = <0x29b>;
+                xlnx,hdl-axi-dec-base1 = <0x0>;
+                xlnx,hdl-axi-enc-clk = <0x40000000>;
+                xlnx,hdl-enc-buffer-b-frame = <0x0>;
+                xlnx,hdl-max-num-cores = <0x1>;
+                xlnx,hdl-num-streams = <0x1>;
+                xlnx,mcu-debug = <0x0>;
+                #clock-cells = <0x1>;
+                reg-names = "vcu_slcr", "logicore";
+                xlnx,hdl-axi-dec-base0 = <0x0>;
+                xlnx,wpp-en = <0x0>;
+                xlnx,axi-mcu-range = <0x0>;
+                xlnx,axi-dec-range1 = <0x0>;
+                xlnx,hdl-mem-depth = <0x0>;
+                xlnx,axi-dec-range0 = <0x0>;
+                xlnx,hdl-core-clk = <0x29b>;
+                xlnx,axi-mcu-base = <0x0>;
+                xlnx,encodercolordepth = <0xa>;
+                xlnx,encodernumcores = <0x4>;
+                xlnx,decodercolordepth = <0xa>;
+                xlnx,hdl-pll-clk-hi = <0x32>;
+                xlnx,hdl-num-concurrent-streams = <0x1>;
+                xlnx,core-clk = <0x29b>;
+                xlnx,axi-enc-base1 = <0x0>;
+                xlnx,enc-frame-size = <0x3>;
+                xlnx,encodercodingtype = "INTRA_ONLY";
+                xlnx,hdl-frame-size-y = <0x438>;
+                xlnx,enc-buffer-motion-vec-range = <0x0>;
+                xlnx,axi-enc-base0 = <0x0>;
+                xlnx,hdl-frame-size-x = <0x780>;
+                xlnx,decodercodingtype = "INTRA_ONLY";
+                xlnx,axi-dec-base1 = <0x0>;
+                xlnx,enc-buffer-type = <0x0>;
+                xlnx,enc-color-depth = <0x0>;
+                xlnx,hdl-wpp-en = <0x0>;
+                xlnx,no-of-dec-streams = <0x1>;
+                xlnx,axi-dec-base0 = <0x0>;
+                xlnx,enchorresolution = <0xf00>;
+                xlnx,encoderchromaformat = "4_2_2";
+                xlnx,hdl-axi-dec-range1 = <0x0>;
+                xlnx,enable-decoder;
+                xlnx,hdl-axi-dec-range0 = <0x0>;
+                xlnx,hdl-enc-buffer-manual-override = <0x0>;
+                xlnx,hdl-enc-buffer-motion-vec-range = <0x0>;
+                xlnx,hdl-dec-color-depth = <0x1>;
+                clock-names = "pll_ref", "aclk", "vcu_core_enc", "vcu_mcu_enc", "vcu_core_dec", "vcu_mcu_dec";
+                xlnx,enc-coding-type = <0x0>;
+                xlnx,hdl-fps = <0x1e>;
+                xlnx,vcu-enc0-data-width = <0x80>;
+                xlnx,enc-clk = <0xc8>;
+                xlnx,enc-buffer-b-frame = <0x0>;
+                xlnx,edk-iptype = "PERIPHERAL";
+                xlnx,dec-fps = <0x3>;
+                xlnx,hdl-video-standard = <0x1>;
+                xlnx,hdl-dec-coding-type = <0x0>;
+                clocks = <&misc_clk_2>,
+                 <&misc_clk_0>,
+                 <&vcu_0 0x0>,
+                 <&vcu_0 0x1>,
+                 <&vcu_0 0x2>,
+                 <&vcu_0 0x3>;
+                xlnx,enableencoder;
+                xlnx,hdl-table-no = <0x0>;
+                xlnx,enc-buffer-size = <0x0>;
+                xlnx,dec-frame-size = <0x4>;
+                xlnx,vcu-mcu-data-width = <0x20>;
+                xlnx,vcu-dec1-data-width = <0x80>;
+                xlnx,enc-buffer-size-actual = <0x0>;
+                xlnx,hdl-pll-clk-lo = <0x0>;
+                xlnx,hdl-ram-type = <0x0>;
+                xlnx,hdl-dec-color-format = <0x1>;
+                xlnx,axi-dec-clk = <0x0>;
+                xlnx,table-no = <0x0>;
+                interrupts = <0x0 0x6d 0x4>;
+                xlnx,name = "vcu_0";
+                xlnx,hdl-axi-mcu-base = <0x0>;
+                xlnx,hdl-mcu-clk = <0x1bc>;
+                xlnx,hdl-axi-dec-clk = <0x0>;
+                xlnx,hdl-test-port-en = <0x0>;
+                xlnx,pll-clk = <0x2faee8c>;
+                xlnx,dec-color-format = <0x1>;
+                xlnx,enc-buffer-manual-override = <0x0>;
+                xlnx,hdl-pll-bypass = <0x0>;
+                xlnx,axi-mcu-clk = <0xc7>;
+                xlnx,hdl-dec-video-standard = <0x0>;
+                xlnx,no-of-streams = <0x1>;
+                xlnx,decodernumcores = <0x2>;
+                xlnx,enc-mem-uram-used = <0x0>;
+                ranges;
+                xlnx,enc-video-standard = <0x1>;
+                xlnx,hdl-axi-mcu-clk = <0x3ffeb851>;
+                xlnx,hdl-dec-frame-size-y = <0x870>;
+                xlnx,hdl-color-depth = <0x0>;
+                xlnx,hdl-dec-frame-size-x = <0xf00>;
+                interrupt-parent = <&gic>;
+                xlnx,decverresolution = <0x870>;
+                xlnx,hdl-encoder-en = <0x1>;
+                xlnx,enable-encoder;
+                xlnx,dec-color-depth = <0x1>;
+                xlnx,vcu-axiliteapb-data-width = <0x20>;
+                compatible = "xlnx,vcu-1.2", "xlnx,vcu";
+                xlnx,decoderchromaformat = "4_2_2";
+                xlnx,axi-enc-range1 = <0x0>;
+                xlnx,enc-color-format = <0x0>;
+                xlnx,hdl-coding-type = <0x0>;
+                xlnx,hdl-vcu-test-en = <0x0>;
+                interrupt-names = "vcu_host_interrupt";
+                xlnx,axi-enc-range0 = <0x0>;
+                xlnx,dec-coding-type = <0x0>;
+                xlnx,enc-fps = <0x1>;
+                xlnx,vcu-dec0-data-width = <0x80>;
+                xlnx,hdl-axi-mcu-range = <0x0>;
+                #address-cells = <0x2>;
+                xlnx,hdl-enc-buffer-en = <0x0>;
+                xlnx,hdl-enc-clk = <0xc8>;
+                reg = <0x0 0xa0140000 0x0 0x1000 0x0 0xa0141000 0x0 0x1000>;
+                #size-cells = <0x2>;
+                xlnx,ip-name = "vcu";
+                xlnx,enc-mem-bram-used = <0x0>;
+                xlnx,encverresolution = <0x870>;
+                xlnx,hdl-dec-fps = <0x3c>;
+                xlnx,pll-bypass = <0x0>;
+                xlnx,dec-video-standard = <0x0>;
+                xlnx,vcu-enc1-data-width = <0x80>;
+                xlnx,enabledecoder;
+                xlnx,hdl-axi-enc-range1 = <0x0>;
+                xlnx,axi-enc-clk = <0xc8>;
+                xlnx,encodercoding = "H.265";
+                xlnx,hdl-axi-enc-range0 = <0x0>;
+                xlnx,mcu-clk = <0x1bc>;
+                reset-gpios = <&gpio 0x53 0x0>;
+                xlnx,hdl-axi-enc-base1 = <0x0>;
+                xlnx,hdl-decoder-en = <0x0>;
+                xlnx,decodercoding = "H.265";
+                xlnx,hdl-axi-enc-base0 = <0x0>;
+                xlnx,hdl-color-format = <0x0>;
+
+                encoder: al5e@a0100000 {
+                        reg = <0x0 0xa0100000 0x0 0x10000>;
+                        compatible = "al,al5e-1.2", "al,al5e";
+                        interrupts = <0x0 0x6d 0x4>;
+                        interrupt-parent = <&gic>;
+                };
+        };
+
         mipi_csi2_rx_subsyst_0_rx: mipi_csi2_rx_subsyst_0_rx@0 {
                 xlnx,header-data-width = <0x20>;
                 xlnx,axis-tdata-width = <0x40>;
@@ -579,8 +734,8 @@
                 xlnx,mipi-slv-int = <0x0>;
                 xlnx,axis-fifo-dcnt-width = <0xc>;
                 clocks = <&misc_clk_1>,
-                 <&misc_clk_2>,
-                 <&misc_clk_2>,
+                 <&misc_clk_3>,
+                 <&misc_clk_3>,
                  <&misc_clk_1>,
                  <&misc_clk_0>,
                  <&misc_clk_1>;
