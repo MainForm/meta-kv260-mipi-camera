@@ -2,9 +2,9 @@
 /plugin/;
 
 &fpga_full {
-        firmware-name = "imx219_with_vcu.bit.bin";
+        firmware-name = "imx219_with_vcu_dpu.bit.bin";
 
-        misc_clk_1: misc_clk_1 {
+        misc_clk_2: misc_clk_2 {
                 #clock-cells = <0x0>;
                 clocks = <&zynqmp_clk 0x47>;
                 clock-mult = <0x7d0>;
@@ -20,7 +20,7 @@
                 clock-div = <0x3e8>;
         };
 
-        misc_clk_3: misc_clk_3 {
+        misc_clk_4: misc_clk_4 {
                 #clock-cells = <0x0>;
                 clocks = <&zynqmp_clk 0x47>;
                 clock-mult = <0x474>;
@@ -28,12 +28,20 @@
                 clock-div = <0x3e8>;
         };
 
-        misc_clk_2: misc_clk_2 {
+        misc_clk_3: misc_clk_3 {
                 #clock-cells = <0x0>;
                 clocks = <&zynqmp_clk 0x47>;
                 clock-mult = <0x3e8>;
                 compatible = "fixed-factor-clock";
                 clock-div = <0x7d0>;
+        };
+
+        misc_clk_1: misc_clk_1 {
+                #clock-cells = <0x0>;
+                clocks = <&zynqmp_clk 0x47>;
+                clock-mult = <0xfa0>;
+                compatible = "fixed-factor-clock";
+                clock-div = <0x3e8>;
         };
 
         clocking0: clocking0 {
@@ -86,6 +94,148 @@
                 interrupts = <0x0 0x68 0x4>;
         };
 
+        dpuczdx8g_0: dpuczdx8g@a1000000 {
+                xlnx,axi-protocol = <0x1>;
+                xlnx,dpu2-hp1-id-bw = <0x2>;
+                xlnx,dpu3-gp-id-bw = <0x2>;
+                xlnx,dpu1-hp0-id-bw = <0x2>;
+                xlnx,elew-parallel = <0x4>;
+                xlnx,gp-id-bw = <0x2>;
+                xlnx,conv-relu-addon = <0x3>;
+                xlnx,timestamp-ena = <0x1>;
+                xlnx,dbank-bias = <0x0>;
+                xlnx,alu-dsp-num = <0x3c>;
+                xlnx,clk-gating-ena = <0x0>;
+                xlnx,hp2-id-bw = <0x2>;
+                xlnx,sys-regmap-ver = <0x1>;
+                xlnx,conv-leakyrelu = <0x1>;
+                xlnx,save-parallel = <0x2>;
+                xlnx,time-quarter = <0x2>;
+                xlnx,dpu2-gp-id-bw = <0x2>;
+                xlnx,load-augm = <0x1>;
+                xlnx,bank-wgt-n = <0xf>;
+                xlnx,sum-dsp-num = <0x236>;
+                xlnx,dbank-img-n = <0x0>;
+                xlnx,hp-data-bw = <0x80>;
+                xlnx,time-year = <0x1a>;
+                xlnx,dpu2-dbank-bias = <0x0>;
+                xlnx,dpu1-ubank-bias = <0x1>;
+                xlnx,dpu3-hp3-id-bw = <0x2>;
+                xlnx,misc-wr-parallel = <0x1>;
+                xlnx,s-axi-clk-independent = <0x0>;
+                xlnx,arch-img-bkgrp = <0x2>;
+                xlnx,sfm-hp0-id-bw = <0x2>;
+                xlnx,dpu2-hp2-id-bw = <0x2>;
+                xlnx,pool-average = <0x1>;
+                xlnx,load-dsp-num = <0x1>;
+                xlnx,ver-target = <0x141>;
+                xlnx,dpu1-hp1-id-bw = <0x2>;
+                xlnx,ram-depth-mean = <0x1>;
+                xlnx,save-dsp-num = <0x1>;
+                xlnx,arch-icp = <0xe>;
+                xlnx,dpu3-ubank-img-n = <0x8>;
+                xlnx,sfm-dsp-num = <0xe>;
+                xlnx,ubank-wgt-n-user = <0xf>;
+                clock-names = "dpu_2x_clk", "m_axi_dpu_aclk";
+                xlnx,dpu1-gp-id-bw = <0x2>;
+                xlnx,s-axi-awrlen-bw = <0x8>;
+                xlnx,dpu2-dbank-img-n = <0x0>;
+                xlnx,dpu1-ubank-img-n = <0x8>;
+                xlnx,dwcv-ena = <0x1>;
+                xlnx,edk-iptype = "PERIPHERAL";
+                xlnx,sys-ip-type = <0x1>;
+                xlnx,arch-data-bw = <0x1>;
+                xlnx,hp3-id-bw = <0x2>;
+                xlnx,ubank-wgt-n = <0xf>;
+                xlnx,bbank-bias = <0x0>;
+                xlnx,time-hour = <0x7>;
+                xlnx,s-axi-freq-mhz = <0xc8>;
+                xlnx,ubank-bias-user = <0x1>;
+                clocks = <&misc_clk_1>,
+                 <&misc_clk_2>;
+                xlnx,bbank-wgt-n = <0x0>;
+                xlnx,sfm-hp-data-bw = <0x80>;
+                xlnx,arch = <0xc40>;
+                xlnx,dpu3-ubank-bias = <0x1>;
+                xlnx,ram-depth-bias = <0x3>;
+                xlnx,save-argmax-ena = <0x1>;
+                xlnx,arch-pp = <0x8>;
+                xlnx,dpu2-hp3-id-bw = <0x2>;
+                xlnx,dpu2-ubank-wgt-n = <0xf>;
+                xlnx,dpu3-dbank-wgt-n = <0x0>;
+                xlnx,sum-uram-n = <0x30>;
+                interrupts = <0x0 0x6e 0x4>;
+                xlnx,dpu1-hp2-id-bw = <0x2>;
+                xlnx,dpu1-dbank-wgt-n = <0x0>;
+                xlnx,bank-img-n = <0x10>;
+                xlnx,name = "dpuczdx8g_0";
+                xlnx,dpu3-hp0-id-bw = <0x2>;
+                xlnx,sys-regmap-size = <0xc>;
+                xlnx,git-commit-user = "jasonjia";
+                xlnx,alu-leakyrelu = <0x0>;
+                xlnx,dsp48-ver = "DSP48E2";
+                xlnx,ver-ip-rev = <0x0>;
+                xlnx,conv-dsp-accu-ena = <0x1>;
+                xlnx,alu-parallel = <0x4>;
+                xlnx,elew-mult-en = <0x1>;
+                xlnx,dpu1-dbank-bias = <0x0>;
+                xlnx,s-axi-id-bw = <0x10>;
+                xlnx,ver-chip-part = <0x3>;
+                xlnx,conv-relu6 = <0x1>;
+                xlnx,arch-hp-bw = <0x3>;
+                xlnx,hp0-id-bw = <0x2>;
+                xlnx,conv-dsp-num = <0x1f8>;
+                xlnx,sum-bram-n = <0x34>;
+                xlnx,sum-hp-data-bw = <0x80>;
+                xlnx,git-commit-time = <0x7894de29>;
+                xlnx,ubank-img-n = <0x8>;
+                interrupt-parent = <&gic>;
+                xlnx,arch-ocp = <0xe>;
+                xlnx,ubank-bias = <0x1>;
+                xlnx,conv-dsp-casc-max = <0x4>;
+                xlnx,git-commit-id = <0x7d32c41>;
+                xlnx,bbank-img-n = <0x8>;
+                xlnx,sum-ver-target = "1.4.1";
+                xlnx,dpu1-hp3-id-bw = <0x2>;
+                compatible = "xlnx,dpuczdx8g-4.1";
+                xlnx,dpu3-hp1-id-bw = <0x2>;
+                xlnx,time-month = <0xc>;
+                xlnx,ubank-img-n-user = <0x8>;
+                xlnx,ram-depth-wgt = <0x3>;
+                xlnx,dpu2-hp0-id-bw = <0x2>;
+                interrupt-names = "dpu0_interrupt";
+                xlnx,sys-ip-ver = <0x41>;
+                xlnx,dpu2-ubank-img-n = <0x8>;
+                xlnx,dpu3-dbank-img-n = <0x0>;
+                xlnx,sum-gp-data-bw = <0x20>;
+                xlnx,dpu2-ubank-bias = <0x1>;
+                xlnx,dpu3-dbank-bias = <0x0>;
+                xlnx,dpu1-dbank-img-n = <0x0>;
+                xlnx,ram-depth-img = <0x3>;
+                xlnx,uram-n-user = <0x30>;
+                xlnx,dbank-wgt-n = <0x0>;
+                xlnx,sum-sfm-hp-data-bw = <0x80>;
+                xlnx,time-day = <0x11>;
+                xlnx,dnndk-print = "Number , of , DPU , Cores:1;Arch , of , DPU:B3136;RAM , Usage:Low;Channel , Augmentation:Enabled;DepthWiseConv:Enabled;AveragePool:Enabled;Conv , ReLU , Type:ReLU , + , LeakyReLU , + , ReLU6;Number , of , SFM , cores:0;S-AXI , Clock , Mode:Common , with , M-AXI , Clock;dpu_2x , Clock , Gating:Disabled;DSP48 , Maximal , Cascade , Length:4;DSP48 , Usage:High;Ultra-RAM , Use , per , DPU:48;Enable , timestamp , auto-update:Enabled;Target , Version:1.4.1;AXI , Protocol:AXI4;S-AXI , Data , Width:32;M-AXI , GP , Data , Width:32;M-AXI , HP , Data , Width , (DPU):128;M-AXI , HP , Data , Width , (SFM):128;M-AXI , ID , Width:2;DSP , Slice , Count:566;Ultra-RAM , Count:48.0;Block-RAM , Count:52.0";
+                xlnx,hp1-id-bw = <0x2>;
+                xlnx,sum-s-axi-data-bw = <0x20>;
+                xlnx,bank-bias = <0x1>;
+                reg = <0x0 0xa1000000 0x0 0x1000000>;
+                xlnx,alu-parallel-user = <0x4>;
+                xlnx,load-img-mean = <0x0>;
+                xlnx,ver-dpu-num = <0x1>;
+                xlnx,ip-name = "dpuczdx8g";
+                xlnx,sfm-ena = <0x0>;
+                xlnx,conv-wr-parallel = <0x1>;
+                xlnx,s-axi-slaves-base-addr = <0xa1000000>;
+                xlnx,dpu3-ubank-wgt-n = <0xf>;
+                xlnx,dpu3-hp2-id-bw = <0x2>;
+                xlnx,sum-axi-protocol = <0x1>;
+                xlnx,dpu1-ubank-wgt-n = <0xf>;
+                xlnx,dpu2-dbank-wgt-n = <0x0>;
+                xlnx,load-parallel = <0x2>;
+        };
+
         mipi_csi2_rx_subsyst_0: mipi_csi2_rx_subsystem@80002000 {
                 xlnx,data-lane3-io-position = <0x8>;
                 xlnx,dphy-mode = "SLAVE";
@@ -129,9 +279,9 @@
                 xlnx,cmn-fifo-rd-en-cntrl;
                 xlnx,mipi-slv-int = <0x0>;
                 xlnx,data-lane2-io-loc = "None";
-                clocks = <&misc_clk_1>,
+                clocks = <&misc_clk_2>,
                  <&misc_clk_0>,
-                 <&misc_clk_1>;
+                 <&misc_clk_2>;
                 xlnx,io-type = <0x0>;
                 xlnx,hs-settle-ns = <0x91>;
                 xlnx,clock-mask = <0x25>;
@@ -220,7 +370,7 @@
                 xlnx,samples-per-clock = <0x1>;
                 xlnx,enable-zipper-removal;
                 xlnx,s-axi-ctrl-addr-width = <0x6>;
-                clocks = <&misc_clk_1>;
+                clocks = <&misc_clk_2>;
                 reg = <0x0 0xa0010000 0x0 0x10000>;
                 xlnx,ip-name = "v_demosaic";
                 xlnx,use-uram = <0x1>;
@@ -284,7 +434,7 @@
                 xlnx,has-y-u-v12 = <0x0>;
                 xlnx,dma-align = <0x8>;
                 xlnx,has-y16 = <0x0>;
-                clocks = <&misc_clk_1>;
+                clocks = <&misc_clk_2>;
                 xlnx,has-y-u-v10 = <0x0>;
                 xlnx,has-alpha = <0x0>;
                 xlnx,has-y12-l16le = <0x0>;
@@ -351,7 +501,7 @@
                 xlnx,samples-per-clock = <0x1>;
                 xlnx,max-data-width = <0x8>;
                 xlnx,s-axi-ctrl-addr-width = <0xd>;
-                clocks = <&misc_clk_1>;
+                clocks = <&misc_clk_2>;
                 reg = <0x0 0xa0030000 0x0 0x10000>;
                 xlnx,ip-name = "v_gamma_lut";
                 xlnx,max-rows = <0x438>;
@@ -405,7 +555,7 @@
                 lbox-present = <0x0>;
                 rstaximm-present = <0x0>;
                 xlnx,edk-iptype = "PERIPHERAL";
-                clocks = <&misc_clk_1>;
+                clocks = <&misc_clk_2>;
                 xlnx,v-scaler-phases = <0x40>;
                 xlnx,scaler-algorithm = <0x2>;
                 xlnx,csc-enable-422 = "";
@@ -492,8 +642,8 @@
                 lbox-present = <0x0>;
                 xlnx,edk-iptype = "PERIPHERAL";
                 xlnx,max-num-phases = <0x40>;
-                clocks = <&misc_clk_1>,
-                 <&misc_clk_1>;
+                clocks = <&misc_clk_2>,
+                 <&misc_clk_2>;
                 xlnx,v-scaler-phases = <0x40>;
                 xlnx,scaler-algorithm = <0x2>;
                 xlnx,enable-csc = "false";
@@ -622,7 +772,7 @@
                 xlnx,dec-fps = <0x3>;
                 xlnx,hdl-video-standard = <0x1>;
                 xlnx,hdl-dec-coding-type = <0x0>;
-                clocks = <&misc_clk_2>,
+                clocks = <&misc_clk_3>,
                  <&misc_clk_0>,
                  <&vcu_0 0x0>,
                  <&vcu_0 0x1>,
@@ -733,12 +883,12 @@
                 xlnx,csi-vc-off-7 = <0x8>;
                 xlnx,mipi-slv-int = <0x0>;
                 xlnx,axis-fifo-dcnt-width = <0xc>;
-                clocks = <&misc_clk_1>,
-                 <&misc_clk_3>,
-                 <&misc_clk_3>,
-                 <&misc_clk_1>,
+                clocks = <&misc_clk_2>,
+                 <&misc_clk_4>,
+                 <&misc_clk_4>,
+                 <&misc_clk_2>,
                  <&misc_clk_0>,
-                 <&misc_clk_1>;
+                 <&misc_clk_2>;
                 xlnx,csi-vc-off-6 = <0x7>;
                 xlnx,axis-fifo-depth = <0x1000>;
                 xlnx,is-hierarchy;
@@ -786,7 +936,7 @@
                 xlnx,max-data-width = <0x8>;
                 xlnx,samples-per-clock = <0x1>;
                 xlnx,s-axi-ctrl-addr-width = <0x9>;
-                clocks = <&misc_clk_1>;
+                clocks = <&misc_clk_2>;
                 reg = <0x0 0xa0040000 0x0 0x10000>;
                 xlnx,is-hierarchy;
                 xlnx,ip-name = "v_csc";
@@ -807,7 +957,7 @@
                 xlnx,max-data-width = <0x8>;
                 xlnx,samples-per-clock = <0x1>;
                 xlnx,s-axi-ctrl-addr-width = <0x10>;
-                clocks = <&misc_clk_1>;
+                clocks = <&misc_clk_2>;
                 reg = <0x0 0xa0080000 0x0 0x10000>;
                 xlnx,is-hierarchy;
                 xlnx,ip-name = "v_hscaler";
@@ -832,7 +982,7 @@
                 device_type = "gpio";
                 gpio-controller;
                 xlnx,all-outputs-2 = <0x0>;
-                clocks = <&misc_clk_1>;
+                clocks = <&misc_clk_2>;
                 xlnx,all-inputs-2 = <0x0>;
                 reg = <0x0 0xa0090000 0x0 0x10000>;
                 xlnx,tri-default-2 = <0xffffffff>;
@@ -859,7 +1009,7 @@
                 xlnx,enable-420 = <0x1>;
                 xlnx,samples-per-clock = <0x1>;
                 xlnx,s-axi-ctrl-addr-width = <0xc>;
-                clocks = <&misc_clk_1>;
+                clocks = <&misc_clk_2>;
                 reg = <0x0 0xa00a0000 0x0 0x10000>;
                 xlnx,is-hierarchy;
                 xlnx,ip-name = "v_vscaler";
