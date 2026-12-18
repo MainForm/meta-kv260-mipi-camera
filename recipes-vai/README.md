@@ -1,8 +1,8 @@
 # KV260용 Vitis AI 3.5 런타임과 Vivado DPU 드라이버
 
 `recipes-vai/`는 Vivado에서 직접 연결한 DPU를 Linux 애플리케이션에서 사용하기 위한
-레시피 다섯 개를 관리한다. 사용자 공간의 Vitis AI 라이브러리 네 개와
-커널 공간의 DPU 드라이버 한 개로 구성된다.
+레시피 여섯 개를 관리한다. 사용자 공간의 Vitis AI 라이브러리 네 개,
+커널 공간의 DPU 드라이버 한 개, 단일 사진 객체 검출 예제 한 개로 구성된다.
 
 검증 환경은 EDF 2026.1, Yocto Scarthgap, Linux 6.18.10,
 `zynqmp-kv260-sdt-full`, DPUCZDX8G 4.1 B3136 1코어다.
@@ -17,9 +17,42 @@
 | [xir](xir/xir_3.5.bb) | Xilinx Intermediate Representation. 컴파일된 `.xmodel`을 읽고 서브그래프, 입출력 텐서, 형상과 양자화 속성을 조회한다. | [Vitis-AI · xir][xir-src] |
 | [vart](vart/vart_3.5.bb) | Vitis AI Runtime. XIR로 선택한 DPU 서브그래프의 Runner를 생성하고 버퍼 관리, 실행 요청과 완료 대기를 처리한다. | [Vitis-AI · vart][vart-src] |
 | [xlnx-dpu](xlnx-dpu/xlnx-dpu_1.0.bb) | Vivado의 DPUCZDX8G IP를 제어하는 외부 Linux 커널 모듈이다. VART가 `/dev/dpu`를 통해 장치 정보 조회, DMA 버퍼 관리와 DPU 실행을 요청할 수 있게 한다. | [linux-xlnx · 드라이버][dpu-c], [헤더][dpu-h] |
+| [vai-yolo-example](example/vai-yolo-example_1.0.bb) | 기본 제공하는 YOLOv4-tiny 480 모델과 사진으로 DPU 추론을 수행한다. [예제 사용법](example/README.md)을 참고한다. | [프로젝트 Python 예제](example/files/vai-yolo-example.py) |
 
 XIR과 VART는 Python 바인딩을 포함한다. `import xir, vart`는 바인딩 로딩만
 확인하므로 장치 등록과 실제 추론은 별도로 검사한다.
+
+## YOLOv4-tiny 예제 실행 결과
+
+KV260에서 다음 명령을 실행하면 기본 사진 [dog_cat.jpg](example/files/dog_cat.jpg)를
+480×480 RGB INT8 입력으로 변환해 B3136 DPU에서 추론한다. 검출 결과는 터미널에
+표시되고, 검출 상자를 그린 사진은 현재 디렉터리의 `result.jpg`에 저장된다.
+
+```sh
+sudo vai-yolo-example -o result.jpg
+```
+
+기본 설정(신뢰도 0.35, 클래스별 NMS IoU 0.45)으로 보드에서 사람, 고양이, 개를
+각각 하나씩 검출했다. 아래 좌표는 원본 사진(3403×2202 픽셀) 기준이다.
+`x`, `y`는 상자의 왼쪽 위 좌표이고 `w`, `h`는 너비와 높이다.
+
+```text
+Detections: 3
+person 0.92  x=2372 y=0 w=957 h=1812
+cat 0.80  x=1825 y=961 w=574 h=958
+dog 0.62  x=633 y=0 w=957 h=1838
+```
+
+![KV260에서 YOLOv4-tiny 480으로 검출한 왼쪽의 개, 가운데 고양이, 오른쪽 사람](example/dog_cat_480_result.jpg)
+
+### KV260에서 측정한 처리 시간
+
+예제의 `Inference time`은 VART의 실행 요청부터 완료 대기까지 걸린 시간이다.
+같은 모델로 COCO 이미지 32장을 처리했을 때 이 구간은 평균 **24.68 ms**였다.
+전처리와 후처리를 포함한 검출은 평균 **35.54 ms(28.14 FPS)**였다.
+카메라 캡처와 영상 인코딩은 측정에서 제외했다.
+
+다른 사진이나 모델로 실행하는 방법은 [예제 사용법](example/README.md)을 참고한다.
 
 ## 소스 출처와 프로젝트 변경 사항
 
@@ -57,8 +90,8 @@ AMD [Xilinx/linux-xlnx의 드라이버 삭제 커밋][remove-dpu] 직전 리비�
 
 ## BitBake가 읽는 순서와 의존성
 
-[레이어 설정](../conf/layer.conf)의 `recipes-*/*/*.bb` 패턴이 다섯 레시피를
-찾는다. 아래 사용자 공간 레시피의 화살표는 왼쪽 파일이 오른쪽 파일을 `require`한다는 의미다.
+[레이어 설정](../conf/layer.conf)의 `recipes-*/*/*.bb` 패턴이 여섯 레시피를
+찾는다. 아래 라이브러리 레시피의 화살표는 왼쪽 파일이 오른쪽 파일을 `require`한다는 의미다.
 `.inc` 파일은 여러 레시피가 공유하는 설정이며 별도 패키지를 만들지 않는다.
 
 ```text
@@ -109,6 +142,10 @@ ARM64 타깃용 라이브러리를 제공한다. `unilog` 준비 후 `xir`과
 `inherit module`로 Yocto의 커널 빌드 환경을 사용하며,
 `COMPATIBLE_MACHINE`으로 빌드 대상을 `zynqmp-kv260-sdt-full`로 제한한다.
 `KERNEL_MODULE_AUTOLOAD`는 부팅 시 `xlnx_dpu`를 로드하도록 설정한다.
+
+[vai-yolo-example](example/README.md)은 기존 런타임을 사용하는 Python 애플리케이션이다.
+공통 `.inc`를 포함하지 않고 `RDEPENDS`로 VART, XIR, DPU 드라이버와 Python 실행 환경을 요청한다.
+예제는 이미지에서 `vai-yolo-example`을 선택할 때 설치된다.
 
 ### 이미지에 설치되는 경로
 
@@ -163,8 +200,8 @@ XRT 사용 여부를 판단하기 어렵다. 기존 산출물의 ELF 의존성�
 | [kv260-pl-autoload](../recipes-firmware/kv260-pl-autoload/) | 부팅 시 `fpgautil`로 펌웨어와 오버레이를 적용한다. 드라이버와 DPU 장치가 연결되면 `/dev/dpu`가 생성된다. |
 
 EDF 2026.1의 `meta-vitis/recipes-core/packagegroups/packagegroup-vitis-aiml.bb`는
-기반 라이브러리와 개발 도구를 제공한다. 해당 그룹에 위 다섯 패키지는 포함되지 않는다.
-이 디렉터리에는 모델 변환 도구, `.xmodel`, YOLO 앱, RTSP 서비스도 포함되지 않는다.
+기반 라이브러리와 개발 도구를 제공한다. 해당 그룹에 위 여섯 패키지는 포함되지 않는다.
+예제 패키지는 `tiny4.xmodel`과 `dog_cat.jpg`를 포함한다. 모델 변환 도구와 RTSP 서비스는 별도로 관리한다.
 
 ### XCLBIN 방식으로 전환할 때
 
