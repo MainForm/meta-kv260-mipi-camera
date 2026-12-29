@@ -4,7 +4,7 @@
 		compatible = "simple-bus";
 		#address-cells = <2>;
 		#size-cells = <2>;
-		firmware-name = "imx219_with_vcu_dpu.bit.bin";
+		firmware-name = "kv260_arducam_imx219_with_dpu_hw.bit.bin";
 		clocking0: clocking0 {
 			compatible = "xlnx,fclk";
 			status = "okay";
@@ -103,7 +103,7 @@
 			xlnx,sum-s-axi-data-bw = <32>;
 			xlnx,hp1-id-bw = <2>;
 			xlnx,dnndk-print = "Number , of , DPU , Cores:1;Arch , of , DPU:B3136;RAM , Usage:Low;Channel , Augmentation:Enabled;DepthWiseConv:Enabled;AveragePool:Enabled;Conv , ReLU , Type:ReLU , + , LeakyReLU , + , ReLU6;Number , of , SFM , cores:0;S-AXI , Clock , Mode:Common , with , M-AXI , Clock;dpu_2x , Clock , Gating:Disabled;DSP48 , Maximal , Cascade , Length:4;DSP48 , Usage:High;Ultra-RAM , Use , per , DPU:48;Enable , timestamp , auto-update:Enabled;Target , Version:1.4.1;AXI , Protocol:AXI4;S-AXI , Data , Width:32;M-AXI , GP , Data , Width:32;M-AXI , HP , Data , Width , (DPU):128;M-AXI , HP , Data , Width , (SFM):128;M-AXI , ID , Width:2;DSP , Slice , Count:566;Ultra-RAM , Count:48.0;Block-RAM , Count:52.0";
-			xlnx,time-day = <17>;
+			xlnx,time-day = <27>;
 			xlnx,sum-sfm-hp-data-bw = <128>;
 			xlnx,dbank-wgt-n = <0>;
 			xlnx,uram-n-user = <48>;
@@ -170,7 +170,7 @@
 			clocks = <&misc_clk_1>, <&misc_clk_2>;
 			xlnx,ubank-bias-user = <1>;
 			xlnx,s-axi-freq-mhz = <200>;
-			xlnx,time-hour = <7>;
+			xlnx,time-hour = <22>;
 			xlnx,bbank-bias = <0>;
 			xlnx,ubank-wgt-n = <15>;
 			xlnx,hp3-id-bw = <2>;
@@ -208,7 +208,7 @@
 			xlnx,bank-wgt-n = <15>;
 			xlnx,load-augm = <1>;
 			xlnx,dpu2-gp-id-bw = <2>;
-			xlnx,time-quarter = <2>;
+			xlnx,time-quarter = <1>;
 			xlnx,save-parallel = <2>;
 			xlnx,conv-leakyrelu = <1>;
 			xlnx,sys-regmap-ver = <0x1>;
